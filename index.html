@@ -32,7 +32,7 @@
     /* NAV */
     nav {
       position: fixed; top: 0; width: 100%; z-index: 100;
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: flex-end; align-items: center;
       padding: 1.2rem 6%;
       background: rgba(10,22,40,0.92);
       backdrop-filter: blur(12px);
@@ -232,6 +232,24 @@
     .exp-list li { color: var(--muted); font-size: 0.9rem; display: flex; gap: 0.6rem; }
     .exp-list li::before { content: '▹'; color: var(--teal); flex-shrink: 0; }
 
+    /* CERTIFICATIONS */
+    .cert-bg { background: var(--navy-mid); }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+    .cert-card {
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.3rem 1.5rem;
+      border-left: 3px solid var(--teal);
+      transition: transform 0.2s;
+    }
+    .cert-card:hover { transform: translateX(4px); }
+    .cert-name { font-weight: 600; font-size: 0.92rem; color: #fff; }
+    .cert-org { color: var(--teal); font-size: 0.8rem; margin-top: 0.25rem; font-weight: 500; }
+
     /* CONTACT */
     .contact-grid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
@@ -289,12 +307,12 @@
 
 <!-- NAV -->
 <nav>
-  <div class="logo">SR.</div>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#project">Project</a></li>
     <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -305,7 +323,7 @@
     <div class="hero-tag">👋 Welcome to my portfolio</div>
     <h1>Sivaranjani <span>R</span></h1>
     <p class="hero-desc">
-      An MCA student & aspiring Software Developer with hands-on experience in Python, web development, and database management. I build clean, functional applications that solve real problems.
+      An MCA graduate (2026) & aspiring Software Developer with hands-on experience in Python, web development, and database management. I build clean, functional applications that solve real problems.
     </p>
     <div class="hero-btns">
       <a href="#project" class="btn-primary">View My Work</a>
@@ -313,7 +331,7 @@
     </div>
     <div class="hero-stats">
       <div>
-        <div class="stat-num">83%</div>
+        <div class="stat-num">85%</div>
         <div class="stat-label">MCA Score</div>
       </div>
       <div>
@@ -321,7 +339,7 @@
         <div class="stat-label">Live Project</div>
       </div>
       <div>
-        <div class="stat-num">1+</div>
+        <div class="stat-num">1</div>
         <div class="stat-label">Internship</div>
       </div>
     </div>
@@ -334,13 +352,13 @@
   <div class="section-title">About Me</div>
   <div class="about-grid">
     <div class="about-text">
-      <p>I'm a motivated <span>MCA student</span> at A.V.C. College of Engineering, Mayiladuthurai, with a strong foundation in Python, SQL, and web development.</p>
+      <p>I'm a motivated <span>MCA graduate (2026)</span> from A.V.C. College of Engineering, Mayiladuthurai, with a strong foundation in Python, SQL, and web development.</p>
       <p>I enjoy building web applications that are both <span>functional and user-friendly</span>. My internship at Vyoobam Technologies gave me real-world experience in the full software development lifecycle.</p>
       <p>I'm seeking an <span>entry-level Software Developer role</span> where I can contribute, grow, and make an impact in a technology-driven organization.</p>
     </div>
     <div class="edu-list">
       <div class="edu-card">
-        <div class="edu-degree">MCA (Pursuing) — 83%</div>
+        <div class="edu-degree">MCA — 85%</div>
         <div class="edu-school">A.V.C. College of Engineering, Mayiladuthurai</div>
         <div class="edu-year">2024 – 2026</div>
       </div>
@@ -370,31 +388,54 @@
   <div class="skills-grid">
     <div class="skill-card">
       <div class="skill-icon">🐍</div>
-      <div class="skill-title">Programming</div>
+      <div class="skill-title">Languages</div>
       <div class="skill-tags">
         <span class="tag">Python</span>
-        <span class="tag">OOP</span>
-        <span class="tag">Data Structures</span>
-        <span class="tag">Algorithms</span>
+        <span class="tag">SQL</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-title">Frameworks</div>
+      <div class="skill-tags">
+        <span class="tag">Flask</span>
+        <span class="tag">Django</span>
       </div>
     </div>
     <div class="skill-card">
       <div class="skill-icon">🌐</div>
       <div class="skill-title">Web Technologies</div>
       <div class="skill-tags">
-        <span class="tag">HTML</span>
-        <span class="tag">CSS</span>
+        <span class="tag">HTML5</span>
+        <span class="tag">CSS3</span>
         <span class="tag">JavaScript</span>
-        <span class="tag">Flask</span>
       </div>
     </div>
     <div class="skill-card">
       <div class="skill-icon">🗄️</div>
-      <div class="skill-title">Database</div>
+      <div class="skill-title">Databases</div>
       <div class="skill-tags">
         <span class="tag">MySQL</span>
-        <span class="tag">MongoDB</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🧠</div>
+      <div class="skill-title">Core Concepts</div>
+      <div class="skill-tags">
+        <span class="tag">OOP</span>
         <span class="tag">CRUD Operations</span>
+        <span class="tag">Data Structures & Algorithms</span>
+        <span class="tag">SDLC</span>
+        <span class="tag">Debugging</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛠️</div>
+      <div class="skill-title">Tools</div>
+      <div class="skill-tags">
+        <span class="tag">VS Code</span>
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
       </div>
     </div>
     <div class="skill-card">
@@ -402,9 +443,9 @@
       <div class="skill-title">Soft Skills</div>
       <div class="skill-tags">
         <span class="tag">Problem Solving</span>
+        <span class="tag">Adaptability</span>
         <span class="tag">Team Collaboration</span>
         <span class="tag">Quick Learner</span>
-        <span class="tag">Time Management</span>
       </div>
     </div>
   </div>
@@ -425,11 +466,10 @@
       A full-stack web application that intelligently assigns tasks to IT employees based on their skills and current workload — reducing manual effort and improving team efficiency.
     </p>
     <ul class="project-features">
-      <li>Role-based login system for Admin, Manager, and Employee</li>
-      <li>Smart task assignment based on employee skills and workload</li>
-      <li>Real-time task status tracking and notifications</li>
-      <li>MySQL database with complete CRUD operations</li>
-      <li>Clean, user-friendly interface designed for efficiency</li>
+      <li>Built a full-stack web application to assign tasks to IT employees automatically based on their skill set and current workload</li>
+      <li>Designed the MySQL database schema and used SQLAlchemy ORM to implement CRUD operations to manage employees, tasks, and assignment records</li>
+      <li>Developed Flask routes to handle task creation, assignment logic, and status updates, reducing manual task allocation effort</li>
+      <li>Built a clean, responsive interface using HTML/CSS/JavaScript so managers could track task status and analyze workload patterns</li>
     </ul>
     <div class="project-tech">
       <span class="tag">HTML</span>
@@ -437,6 +477,7 @@
       <span class="tag">JavaScript</span>
       <span class="tag">Python</span>
       <span class="tag">Flask</span>
+      <span class="tag">SQLAlchemy</span>
       <span class="tag">MySQL</span>
     </div>
   </div>
@@ -448,16 +489,37 @@
   <div class="section-title">Experience</div>
   <div class="exp-card">
     <div class="exp-header">
-      <div class="exp-role">Software Developer Intern</div>
+      <div class="exp-role">Intern</div>
       <div class="exp-date">June 2025 – July 2025</div>
     </div>
     <div class="exp-company">Vyoobam Technologies, Kumbakonam</div>
+    <div class="exp-company" style="color: var(--teal); font-size: 0.85rem; margin-top: 0.2rem;">Local Service Booking Application</div>
     <ul class="exp-list">
-      <li>Developed web applications using HTML, CSS, JavaScript, and MongoDB</li>
-      <li>Implemented CRUD operations and frontend–backend integration</li>
-      <li>Gained hands-on experience in SDLC and debugging</li>
-      <li>Collaborated with team members on real-world projects</li>
+      <li>Assisted in developing a local service booking web application using HTML, CSS, JavaScript, Node.js and MongoDB</li>
+      <li>Implemented basic CRUD operations for managing service listings and bookings</li>
+      <li>Supported frontend–backend integration and participated in testing and debugging</li>
+      <li>Gained hands-on exposure to the software development lifecycle (SDLC) in a team setting</li>
     </ul>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="cert-bg">
+  <div class="section-label">What I've Learned</div>
+  <div class="section-title">Certifications</div>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-name">Introduction to Machine Learning</div>
+      <div class="cert-org">NPTEL</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">Python and Soft Skills</div>
+      <div class="cert-org">Bhumi Organization</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">Python Fullstack Web Development</div>
+      <div class="cert-org">Qspiders</div>
+    </div>
   </div>
 </section>
 
